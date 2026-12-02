@@ -3,20 +3,33 @@ public:
     void sortColors(vector<int>& nums) {
         int n = nums.size();
 
-        int i = 0;  // denotes for 0
-        int j = 0;  // denotes for 1
-        int k = n-1; // denotes for 2
+        int count0 = 0;
+        int count1 = 0;
+        int count2 = 0;
 
-        while ( j <= k ){
-            if (nums[j] == 1) j++;
-            else if (nums[j] == 2){
-                swap(nums[j], nums[k]);
-                k--;
-            } else { // nums[j] == 0
-                swap(nums[j], nums[i]);
-                i++;
-                j++;
-            }
+        for (int i = 0; i<n; i++){
+            if(nums[i] == 0) count0++;
+
+            else if (nums[i] == 1) count1++;
+
+            else count2++;
+        }
+
+        int index = 0;
+
+        for (int i = 0; i<count0; i++){
+            nums[index] = 0;
+            index++;
+        }
+
+        for (int i = 0; i<count1; i++){
+            nums[index] = 1;
+            index++;
+        }
+
+        for (int i = 0; i<count2; i++){
+            nums[index] = 2;
+            index++;
         }
     }
 };
