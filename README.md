@@ -258,4 +258,8 @@ A collection of LeetCode questions to ace the coding interview! - Created using 
 |  |
 | ------- |
 | [3719-longest-balanced-subarray-i](https://github.com/siraj343/DSA/tree/master/3719-longest-balanced-subarray-i) |
+## Boyer–Moore Majority Vote Algorithm
+|  |
+| ------- |
+| [0169-majority-element](https://github.com/siraj343/DSA/tree/master/0169-majority-element) |
 <!---LeetCode Topics End-->
