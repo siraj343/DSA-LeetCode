@@ -25,14 +25,9 @@ public:
 
                 int sum = nums[i] + nums[j] + nums[k];
 
-                if (sum == 0) {
-                    vector<int> temp;
-
-                    temp.push_back(nums[i]);
-                    temp.push_back(nums[j]);
-                    temp.push_back(nums[k]);
-
-                    result.push_back(temp);
+                if (sum == 0) {   
+                    result.push_back({nums[i], nums[j], nums[k]});
+                    
                     j++;
                     k--;
                 } else if (sum < 0) {
