@@ -1,41 +1,48 @@
 class Solution {
 public:
+    vector<vector<int>> result;
+    void twoSum(vector<int>& nums, int target, int i, int j){
+        while (i < j){
+            if (nums[i] + nums[j] > target)
+                j--;
+            else if(nums[i] + nums[j] < target)
+                i++;
+            else {
+                // first we will remove duplicates from either end (i, j)
+                while (i < j && nums[i] == nums[i+1]) i++;
+
+                while (i < j && nums[j] == nums[j-1]) j--;
+
+                result.push_back({-target, nums[i], nums[j]});
+
+                i++;
+                j--;
+            }    
+        }
+    }
+
     vector<vector<int>> threeSum(vector<int>& nums) {
-        vector<vector<int>> result;
         int n = nums.size();
 
-        sort(nums.begin(), nums.end());
+        if (n < 3){
+            return {};
+        }
 
-        for (int i = 0; i < n; i++) {
-            if (i > 0 && nums[i] == nums[i - 1]) {
+        result.clear();
+
+        // sort
+        sort(begin(nums), end(nums));
+
+        // fixing one element : n1
+        for (int i = 0; i<=n-3; i++){
+            if (i > 0 && nums[i] == nums[i-1]) {
                 continue;
             }
 
-            int j = i + 1, k = n - 1;
+            int n1= nums[i];
+            int target = -n1;
 
-            while (j < k) {
-                while (j < k && j > i + 1 && nums[j] == nums[j - 1])
-                    j++;
-
-                while (j < k && k < n - 1 && nums[k] == nums[k + 1])
-                    k--;
-
-                if (j >= k)
-                    break;
-
-                int sum = nums[i] + nums[j] + nums[k];
-
-                if (sum == 0) {   
-                    result.push_back({nums[i], nums[j], nums[k]});
-                    
-                    j++;
-                    k--;
-                } else if (sum < 0) {
-                    j++;
-                } else {
-                    k--;
-                }
-            }
+            twoSum(nums, target, i+1, n-1); // it will find n2 and n3 : {n1, n2, n3}
         }
         return result;
     }
