@@ -6,14 +6,19 @@ public:
         if (s.size() != t.size())
             return false;
 
-        vector<int> freq1(26, 0);
-        vector<int> freq2(26, 0);
+        vector<int> freq(26, 0);
 
         for (int i = 0; i < s.size(); i++) {
-            freq1[s[i] - 'a']++;
-            freq2[t[i] - 'a']++;
+            freq[s[i] - 'a']++;
+            freq[t[i] - 'a']--;
         }
 
-        return freq1 == freq2;
+        for (int i = 0; i < 26; i++) {
+            if (freq[i] != 0)
+                return false;
+        }
+
+        return true;
     }
+
 };
