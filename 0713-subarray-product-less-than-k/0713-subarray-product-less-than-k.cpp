@@ -2,22 +2,26 @@ class Solution {
 public:
     int numSubarrayProductLessThanK(vector<int>& nums, int k) {
         int n = nums.size();
+
+        if ( k<= 1) return 0;
+
+        int i = 0; 
+        int j = 0;
+
         int count = 0;
+        int product = 1;
 
-        for (int i = 0; i<n; i++){
-            int product = 1;
+        while ( j<n ){
+            product *= nums[j];
 
-            for (int j = i; j<n; j++){
-                product *= nums[j];
-
-                if (product < k){
-                    count++;
-                } else {
-                    break;
-                }
+            while ( product >= k){
+                product /= nums[i];
+                i++;
             }
-
+            count += (j-i+1);    // no of subarrays ending at j
+            j++;
         }
+
         return count;
     }
 };
